@@ -1,8 +1,6 @@
 /** @vitest-environment jsdom */
-import vm from 'node:vm'
-import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
+import { loadContentBundle } from './load-content-bundle'
 
 describe('extractJobDetails selector validation', () => {
   beforeAll(() => {
@@ -12,16 +10,7 @@ describe('extractJobDetails selector validation', () => {
         onMessage: { addListener: vi.fn() }
       }
     }
-    const scripts = ['content-utils.js', 'content-connect.js', 'content-apply.js', 'content.js']
-    const code = scripts.map(f => {
-      let src = readFileSync(resolve(process.cwd(), 'extension', f), 'utf8')
-      // Unwrap the dormant guard so function declarations are top-level in the VM
-      if (src.startsWith('if (!_lrDormant) {\n')) {
-        src = src.slice('if (!_lrDormant) {\n'.length, src.lastIndexOf('\n}'))
-      }
-      return src
-    }).join('\n')
-    vm.runInThisContext(code, { filename: 'content-bundle.js' })
+    loadContentBundle()
   })
 
   it('returns ok:false when title and company are both empty', () => {

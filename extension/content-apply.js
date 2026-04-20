@@ -2826,5 +2826,3 @@ var autoFillFromMemory = async function() {
     })
   })
 }
-
-}
