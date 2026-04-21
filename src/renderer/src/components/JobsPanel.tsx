@@ -508,6 +508,7 @@ export function JobsPanel({
         queriesCompleted: 0
       },
       searchError: null,
+      listings: [],
       scored: [],
       hasSearched: false,
       hasScreened: false
